@@ -1,0 +1,141 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>📚 My Bookshelf</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>📚 My Bookshelf</h1>
+    </header>
+
+    <main>
+      <section class="book-list">
+        <h2>My Books</h2>
+        <div class="books">
+          <% if (books.length > 0) { %> <% books.forEach(book => { %>
+          <div class="book-card">
+            <% if(book.cover_url) { %>
+            <img src="<%= book.cover_url %>" alt="Book Cover" />
+            <% } else { %>
+            <div class="no-cover">No Cover</div>
+            <% } %>
+            <h3><%= book.title %></h3>
+            <p><strong>Author:</strong> <%= book.author %></p>
+            <p><strong>Rating:</strong> ⭐ <%= book.rating %></p>
+            <p><strong>Notes:</strong> <%= book.notes %></p>
+            <p><strong>Date Read:</strong> <%= book.date_read %></p>
+
+            <form action="/books/<%= book.id %>/delete" method="POST">
+              <button type="submit" class="delete-btn">Delete</button>
+            </form>
+          </div>
+          <% }) %> <% } else { %>
+          <p>No books yet. Add one below!</p>
+          <% } %>
+        </div>
+      </section>
+
+      <section class="add-book">
+        <h2>Add a New Book</h2>
+        <form action="/books" method="POST">
+          <input type="text" name="title" placeholder="Title" required />
+          <input type="text" name="author" placeholder="Author" />
+          <input type="number" name="rating" placeholder="Rating (1-5)" />
+          <textarea name="notes" placeholder="Notes"></textarea>
+          <input type="date" name="date_read" />
+          <button type="submit">Add Book</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made with 💙 by Anka</p>
+    </footer>
+  </body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>📚 My Bookshelf</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>📚 My Bookshelf</h1>
+    </header>
+
+    <main>
+      <section class="book-list">
+        <h2>My Books</h2>
+        <div class="books">
+          <% if (books.length > 0) { %> <% books.forEach(book => { %>
+          <div class="book-card">
+            <% if(book.cover_url) { %>
+            <img src="<%= book.cover_url %>" alt="Book Cover" />
+            <% } else { %>
+            <div class="no-cover">No Cover</div>
+            <% } %>
+            <h3><%= book.title %></h3>
+            <p><strong>Author:</strong> <%= book.author %></p>
+            <p><strong>Rating:</strong> ⭐ <%= book.rating %></p>
+            <p><strong>Notes:</strong> <%= book.notes %></p>
+            <p><strong>Date Read:</strong> <%= book.date_read %></p>
+
+            <form action="/books/<%= book.id %>/delete" method="POST">
+              <button type="submit" class="delete-btn">Delete</button>
+            </form>
+          </div>
+          <% }) %> <% } else { %>
+          <p>No books yet. Add one below!</p>
+          <% } %>
+        </div>
+      </section>
+
+      <section class="add-book">
+        <h2>Add a New Book</h2>
+        <form action="/books" method="POST" enctype="multipart/form-data">
+          <input
+            type="text"
+            name="title"
+            placeholder="Title"
+            required
+            value="<%= typeof oldData !== 'undefined' ? oldData.title : '' %>"
+          />
+          <input
+            type="text"
+            name="author"
+            placeholder="Author"
+            value="<%= typeof oldData !== 'undefined' ? oldData.author : '' %>"
+          />
+          <input
+            type="number"
+            name="rating"
+            placeholder="Rating (1-5)"
+            value="<%= typeof oldData !== 'undefined' ? oldData.rating : '' %>"
+          />
+          <textarea name="notes" placeholder="Notes">
+<%= typeof oldData !== 'undefined' ? oldData.notes : '' %></textarea
+          >
+          <input
+            type="date"
+            name="date_read"
+            value="<%= typeof oldData !== 'undefined' ? oldData.date_read : '' %>"
+          />
+          <input type="file" name="book_cover" accept="image/*" />
+          <button type="submit">Add Book</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made with 💙 by Anka</p>
+    </footer>
+  </body>
+</html>

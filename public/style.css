@@ -1,0 +1,125 @@
+/* General Reset */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-color);
+  line-height: 1.6;
+
+  /* დინამიური ფონის ეფექტი */
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradient-animation 15s ease infinite;
+}
+
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+/* Header */
+header {
+  background: rgba(255, 255, 255, 0.8);
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Footer */
+footer {
+  background: #333;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Main Layout */
+main {
+  width: 90%;
+  max-width: 1000px;
+  margin: 2rem auto;
+  /* background-color: ; */
+}
+
+/* Book List */
+.book-list {
+  margin-bottom: 3rem;
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.book-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.book-card img {
+  max-width: 150px;
+  margin-bottom: 1rem;
+}
+
+.no-cover {
+  background: #eee;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  margin-bottom: 1rem;
+}
+
+/* Form Styles */
+.add-book form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.add-book input, 
+.add-book textarea, 
+.add-book button {
+  padding: 0.7rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.add-book button {
+ background: rgba(255, 255, 255, 0.8);
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+
+.add-book button:hover {
+ background: rgba(255, 255, 255, 0.8);
+}
+
+/* Delete Button */
+.delete-btn {
+  background: #f44336;
+  border: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-top: 0.5rem;
+}
+
+.delete-btn:hover {
+  background: #d32f2f;
+}
